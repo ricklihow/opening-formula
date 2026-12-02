@@ -13,10 +13,10 @@ function render(){
   const r=boundaryError?{error:boundaryError}:calculate({...v,p:1});
   $('derived').innerHTML=mode==='candles'&&!r.error?`<div class="derived"><span>影線最高 <b>${fmt(v.shadowH)}</b></span><span>影線最低 <b>${fmt(v.shadowL)}</b></span><span>實體最高 <b>${fmt(v.solidH)}</b></span><span>實體最低 <b>${fmt(v.solidL)}</b></span></div>`:'';
   if(r.error){$('boundary').innerHTML=`<div class="status error">${r.error}</div>`;$('results').innerHTML='<div class="empty">填妥前三根K棒或快速模式的高低價，先確認上下界。</div>';return}
-  $('boundary').innerHTML=`<div class="metrics">影線差 <b>${fmt(r.shadow)}</b>　實體差 <b>${fmt(r.solid)}</b></div>`+(r.blocked?'<div class="status warn">不建議進場<br>影線差 ≥ 150，實體差 ≥ 200。<br>下列為實體參考上下界。</div>':`<div class="status">${r.useShadow?'影線差 < 150，採用影線邊界。':'影線差 ≥ 150，採用實體邊界。'}</div>`)+`<div class="boundaries"><span>${r.blocked?'參考上界 UB':'上界 UB'}<b>${fmt(r.upper)}</b></span><span>${r.blocked?'參考下界 LB':'下界 LB'}<b>${fmt(r.lower)}</b></span></div>`;
+  $('boundary').innerHTML=`<div class="metrics">影線差 <b>${fmt(r.shadow)}</b>　實體差 <b>${fmt(r.solid)}</b></div>`+(r.blocked?'<div class="status warn">不建議進場<br>影線差 ≥ 190，實體差 ≥ 250。<br>下列為實體參考上下界。</div>':`<div class="status">${r.useShadow?'影線差 < 190，採用影線邊界。':'影線差 ≥ 190，採用實體邊界。'}</div>`)+`<div class="boundaries"><span>${r.blocked?'參考上界 UB':'上界 UB'}<b>${fmt(r.upper)}</b></span><span>${r.blocked?'參考下界 LB':'下界 LB'}<b>${fmt(r.lower)}</b></span></div>`;
   if(!values.p||!Number.isFinite(Number(values.p))||Number(values.p)<=0){$('results').innerHTML='<div class="empty">輸入進場價後，即可計算停損與停利。</div>';return}
   const p=Number(values.p),long=side==='long';
-  let html=row('停損線',p+(long?-120:120),'stop')+row('獲利100點參考',p+(long?100:-100));
+  let html=row('停損線',p+(long?-150:150),'stop')+row('獲利100點參考',p+(long?100:-100));
   const targetKey=long?'targetL':'targetH',target=values[targetKey];
   if(!target||!Number.isFinite(Number(target))||Number(target)<=0){$('results').innerHTML=html+`<div class="status warn">請填入停利基準的進場前${long?'最低':'最高'}點，再計算停利。</div>`;return}
   if((values.targetH&&(!Number.isFinite(Number(values.targetH))||Number(values.targetH)<=0))||(values.targetL&&(!Number.isFinite(Number(values.targetL))||Number(values.targetL)<=0))||(values.targetH&&values.targetL&&Number(values.targetH)<Number(values.targetL))){$('results').innerHTML=html+'<div class="status error">請核對停利基準高低價。</div>';return}

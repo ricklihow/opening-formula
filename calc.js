@@ -3,10 +3,10 @@ function calculate(v, side='long') {
   if(keys.some(k=>v[k]===''||v[k]==null||!Number.isFinite(Number(v[k]))||Number(v[k])<=0)) return {error:'請填入五個有效的正數價位。'};
   const {shadowH:H,shadowL:L,solidH:BH,solidL:BL,p}=Object.fromEntries(keys.map(k=>[k,Number(v[k])]));
   if(H<L||BH<BL||BH>H||BL<L) return {error:'請核對高低價：最高需 ≥ 最低，實體區間需位於影線區間內。'};
-  const shadow=H-L,solid=BH-BL,blocked=shadow>=150&&solid>=200;
-  const useShadow=shadow<150, upper=useShadow?H:BH,lower=useShadow?L:BL;
-  const long=side==='long',tp1=long?Number(v.targetL??L)+480:Number(v.targetH??H)-480,tp2=long?Number(v.targetL??L)+600:Number(v.targetH??H)-600;
-  return {shadow,solid,blocked,useShadow,upper,lower,stop:p+(long?-120:120),protect:p+(long?100:-100),tp1,tp2,space1:long?tp1-p:p-tp1,space2:long?tp2-p:p-tp2};
+  const shadow=H-L,solid=BH-BL,blocked=shadow>=190&&solid>=250;
+  const useShadow=shadow<190, upper=useShadow?H:BH,lower=useShadow?L:BL;
+  const long=side==='long',tp1=long?Number(v.targetL??L)+600:Number(v.targetH??H)-600,tp2=long?Number(v.targetL??L)+760:Number(v.targetH??H)-760;
+  return {shadow,solid,blocked,useShadow,upper,lower,stop:p+(long?-150:150),protect:p+(long?100:-100),tp1,tp2,space1:long?tp1-p:p-tp1,space2:long?tp2-p:p-tp2};
 }
 function deriveCandles(candles) {
   const times=['08:45','08:50','08:55'];
